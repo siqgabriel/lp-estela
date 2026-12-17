@@ -19,9 +19,10 @@ test("copy literal do PDF nos títulos (nome acessível completo)", async ({ pag
   );
   await expect(page.locator("#clareza h2")).toHaveAccessibleName("O MERCADO PRECISA CONSEGUIR LER VOCÊ COM CLAREZA.");
   await expect(page.locator("#duas-formas h2")).toHaveText("DUAS FORMAS DE TRATAR A CARREIRA.");
+  await expect(page.locator("#hero .frame-label")).toHaveCount(0);
   await expect(page.locator("#duas-formas tbody tr")).toHaveCount(5);
   await expect(page.locator("#duas-formas")).toContainText("A carreira estagna e ninguém sabe muito bem por que");
-  await expect(page.locator("#hero a[data-cta-inline]")).toHaveText("QUERO GANHAR VISIBILIDADE");
+  await expect(page.locator("#hero a[data-cta-inline]")).toHaveText("QUERO ENTRAR NO GESTÃO DE CARREIRA");
   // rótulo inventado removido do hero
   await expect(page.locator("#hero")).not.toContainText("GESTÃO DE CARREIRA · ESTELA ALBANI");
 });

@@ -11,15 +11,16 @@ import { TestimonialVideo } from "./TestimonialVideo";
 export function SocialProof() {
   return (
     <section data-section="11" className="relative bg-ink-band-deep text-paper">
-      <FrameLabel className="top-7 right-5 left-5 text-right text-lilac sm:right-8 sm:left-8 lg:right-[4vw] lg:left-auto">
-        JULIA MARQUES · SAMUEL GIACOMELLI · DANILO ANASTÁCIO · ILCA ANGELA · CAROLINA VILELA
-      </FrameLabel>
       <div className={`${GUTTER} pad-section`}>
+        {/* Celular: rótulo no fluxo (não encosta no título); desktop: no canto da seção. */}
+        <FrameLabel className="mb-6 text-lilac max-lg:static lg:top-7 lg:right-[4vw] lg:mb-0 lg:text-right">
+          JULIA MARQUES · SAMUEL GIACOMELLI · DANILO ANASTÁCIO · ILCA ÂNGELA
+        </FrameLabel>
         <Title lead={s11.lead} impact={s11.impact} leadClass="text-lilac" />
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-[3vw]">
+        <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-[3vw]">
           {testimonials.map((t, i) => (
-            <figure key={t.name} className={i === 0 ? "lg:col-span-6" : "lg:col-span-6 lg:col-start-7 lg:mt-[10vw]"}>
+            <figure key={t.name} className={i === 0 ? "lg:col-span-6" : "lg:col-span-6 lg:col-start-7 lg:mt-[6vw]"}>
               <span aria-hidden="true" className="block font-display text-[96px] leading-[0.6] text-lilac">
                 “
               </span>
@@ -33,14 +34,14 @@ export function SocialProof() {
           ))}
         </div>
 
-        {/* Desktop: 5 colunas na largura útil. Celular: o primeiro ocupa a linha e os outros formam 2 × 2. */}
-        <ul className="mt-16 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:mt-[6vw] lg:grid-cols-5 lg:gap-x-[1.2vw]">
-          {testimonialVideoNames.map((name, i) => {
+        {/* 4 vídeos: 2 × 2 no celular; uma fileira de 4 no desktop, encostada à direita. */}
+        <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-4 lg:mt-[4vw] lg:ml-auto lg:w-[70%] lg:gap-x-[1.2vw]">
+          {testimonialVideoNames.map((name) => {
             const video = siteConfig.videos.testimonials[name];
             return (
-              <li key={name} className={i === 0 ? "col-span-2 sm:col-span-1" : ""}>
+              <li key={name}>
                 {video ? (
-                  <div data-cursor="video" className="aspect-[9/16] bg-ink-band">
+                  <div className="aspect-[9/16] bg-ink-band">
                     <TestimonialVideo name={name} src={video.src} poster={video.poster} />
                   </div>
                 ) : (

@@ -1,6 +1,6 @@
 # Gestão de Carreira — Estela Albani
 
-Landing page de vendas (perpétua) do curso **Gestão de Carreira**, de Estela Albani (direção de elenco, produção cultural e mentoria de carreira artística há 25 anos). Público: atores e atrizes maiores de 18 anos, com experiência em teatro e/ou audiovisual.
+Landing page de vendas (perpétua) do curso **Gestão de Carreira**, de Estela Albani (direção de elenco, produção cultural e mentoria de carreira artística há 25 anos). Público: atores e atrizes, maiores de 18 anos, estudantes e profissionais de artes dramáticas (a exigência de experiência saiu no pacote de dezembro).
 
 Diretrizes operacionais de implementação (motion, preloader, cursor trail, acessibilidade, testes): `.claude/skills/estela-landing/SKILL.md`.
 
@@ -23,18 +23,30 @@ Em cada entrega, informar brevemente o que as skills `frontend-design`, `ui-ux-p
 
 ## Fonte oficial de conteúdo
 
-`content/PAGINA DE VENDAS_PERPETUO GESTAO_21-08-26.pdf` é a **única fonte de copy** (10 páginas, 19 seções). Regras:
+`content/PAGINA DE VENDAS_PERPETUO GESTAO_21-08-26.pdf` é a fonte de copy (10 páginas, 19 seções), **exceto nos pontos alterados pelo pacote de copy de dezembro** (aprovado pela Estela e registrado em 2026-12-17), que passa a ser a fonte oficial onde altera o PDF. O texto vigente de cada ponto está em `lib/content.ts`. Regras:
 
 - Nunca inventar, resumir, reordenar ou alterar textos, preços, módulos, bônus, condições, depoimentos ou a estratégia de persuasão. Tratamento visual (caixa alta da Bebas, quebras de linha, palavra partida) é permitido; mudar palavras ou pontuação não.
-- Sem rótulos ou sobretítulos inventados ("Prova social", "Oferta", "Quem é", "Quero entrar" etc.). CTAs usam exatamente os textos do PDF: QUERO GANHAR VISIBILIDADE · QUERO CONHECER O MÉTODO · QUERO ENTRAR NO GESTÃO DE CARREIRA · QUERO COMEÇAR AGORA.
+- Sem rótulos ou sobretítulos inventados ("Prova social", "Oferta", "Quero entrar" etc.). CTAs: QUERO ENTRAR NO GESTÃO DE CARREIRA (hero, sob o vídeo, e oferta) · QUERO COMEÇAR AGORA (seção 17). QUERO GANHAR VISIBILIDADE e QUERO CONHECER O MÉTODO saíram no pacote de dezembro.
 - Desvios da primeira versão a corrigir: incluir a frase de abertura dos bônus (seção 13; ver exceções abaixo) e "É só chamar a gente no botão do WhatsApp aqui do lado." (seção 18); restaurar a seção 14 com o texto integral do PDF (sem linha do tempo, sem o rótulo "Hoje"); usar "bem por que" na tabela da seção 7, como no PDF.
 - Termo oficial: "Diretores de Elenco" (não "diretores de casting").
-- Oferta: **R$ 442 à vista (ou R$ 497 em 12x)** — 12 módulos, +150 aulas gravadas com PDFs de apoio, 1 ano de acesso, suporte via chat da plataforma, 1 bônus (e-book "Passo a Passo para a Carreira de Ator"), garantia incondicional de 7 dias com reembolso integral. Não prometer testes, convites ou trabalhos.
-- Depoimentos (Kécia Prado, Lira) e vídeos (Julia Marques, Samuel Giacomelli, Danilo Anastácio, Ilca Angela, Carolina Vilela) são pessoas reais: citação literal, sem paráfrase.
+- Oferta: **R$ 197 à vista · R$ 224 em 12x** (preço do primeiro mês, vai mudar; valores só em `lib/site-config.ts`, de onde saem a seção 15 e o JSON-LD) — 12 módulos, +150 aulas gravadas com PDFs de apoio, 1 ano de acesso, suporte via chat da plataforma com a Estela, 1 bônus (e-book "Passo a Passo para a Carreira de Ator"), garantia incondicional de 7 dias com reembolso integral. Não prometer testes, convites ou trabalhos.
+- Depoimentos (Kécia Prado, Lira) e vídeos (Julia Marques, Samuel Giacomelli, Danilo Anastácio, Ilca Ângela) são pessoas reais: citação literal, sem paráfrase.
 - **Exceções aprovadas pela Estela (2026-11-23)**, que prevalecem sobre o PDF:
-  - Título novo na seção 8, entre o CTA e a lista de módulos: "CONHEÇA O CONTEÚDO" (em dois pesos).
+  - Título novo na seção 8, sobre a lista de módulos: "CONTEÚDO" (em dezembro perdeu o "Conheça o").
   - Bônus "Contato dos principais Diretores de Elenco" removido. Textos ajustados para o singular: "E ainda tem um bônus:" (seção 13); "…suporte e o bônus que você acabou de conhecer — tudo incluso." (seção 15); FAQ "Como recebo o bônus?" / "Ele já faz parte da oferta: o e-book Passo a Passo para a Carreira de Ator."; rótulo do bônus sem número ("Bônus — E-book…").
 - **Exceção aprovada pelo Gabi (2026-11-25)**: Danilo Anastácio, que não está no PDF, entra na 3ª posição dos vídeos de depoimento (seção 11).
+- **Pacote de copy de dezembro (Estela; registrado em 2026-12-17)** — prevalece sobre o PDF nestes pontos:
+  - Seção 2: "segundos" → "minutos"; os parágrafos "Antes de tudo…" e "Com essa clareza…" foram substituídos.
+  - Nova seção depois da 2: "Talvez você se reconheça aqui." (só tipográfica).
+  - Seção 3: título em pergunta, "QUAL O CUSTO DE SE MOLDAR / PRA CABER?".
+  - Seção 5: "Viver de atuação também é viver de incerteza" apagada; no lugar, "O que nenhuma escola de teatro ensina." com a lista de 6 itens.
+  - Seção 8: sem o CTA "QUERO CONHECER O MÉTODO".
+  - Seção 11: exatamente 4 vídeos — Julia Marques, Samuel Giacomelli, Danilo Anastácio, Ilca Ângela (Carolina Vilela saiu).
+  - Seção 12: introdução nova (sem exigência de experiência), lista nova e "AVISO DE RESPONSABILIDADE".
+  - Seção 13: descrição do suporte e texto do bônus novos.
+  - Seção 14: "QUEM É / ESTELA ALBANI", bio nova, sem anos nem linha do tempo.
+  - Seções 15 e 16: preço, texto do incluso e garantia novos. Seção 17: sem as duas frases.
+  - Seção 18 vem depois do FAQ, com o título "MAIS ALGUMA DÚVIDA?". FAQ: respostas novas para suporte e experiência.
 - Se uma seção precisar de texto de venda que não está no PDF, sinalizar em vez de criar. Microcopy funcional (alt, rótulos acessíveis, mensagens de erro) pode ser criada.
 
 ## Direção de arte aprovada: Eixo de Corte
@@ -43,7 +55,7 @@ Uma linha onde o branco encontra o ink organiza a página: o texto se alinha a e
 
 Regras extraídas dos materiais (`brand-assets/identity/`):
 - **Branco é o campo dominante**; o ink (`#1f1539`) é bloco. Abertura em branco, sem hero escuro.
-- **Duas linhas, dois pesos**: linha de entrada curta em Bebas Regular, menor, seguida da linha de impacto em Bebas Bold.
+- **Duas linhas, dois pesos, um tamanho só**: todos os títulos de seção usam o mesmo par (entrada em Bebas Regular violeta + impacto em Bebas Bold), no tamanho do título da seção 8 (`LEAD`/`IMPACT`/`Title` em `components/system/type.tsx`), com folga entre as linhas para os acentos. Exceções maiores: VISIBILIDADE (hero) e as palavras com foto (CLAREZA, PORTAS, SEU), reduzidas (`PHOTO_WORD`). Não há outra palavra monumental. Títulos que o texto oficial tem numa linha só ("PRA QUEM É.", "CONTEÚDO", "MAIS ALGUMA DÚVIDA?") ficam só com a linha de impacto.
 - **Texto aponta para o eixo**: blocos à esquerda de uma foto ou bloco alinham à direita, e vice-versa.
 - **Corte seco**: retângulos sem raio, sombra, borda ou gradiente. Botões são retângulos (nada de `rounded-full`).
 - **Palavra pode partir** (SIGNIFI/CÂNCIA) quando ganha escala.
@@ -65,7 +77,7 @@ Proibido: quarta cor de destaque, duotone ou filtro roxo em fotos, `mix-blend-mo
 
 - A Bebas Neue do Google tem um único peso, que equivale ao Bold dos materiais. As duas Bebas vêm de arquivo local, e o traço medido bate com os materiais: Regular 0,078 em, Bold 0,110 em.
 - **Licença verificada em 2026-11-09**: SIL Open Font License 1.1, declarada nos metadados (tabela `name`, ID 13) de cada peso, Regular e Bold inclusive. Arquivos v1.003 baixados de fontfabric.com (distribuidora oficial da família de 2014, segundo o README da Dharma Type); texto da OFL copiado do repositório oficial `dharmatype/Bebas-Neue`. Procedência, hashes e fontes em `app/fonts/bebas-neue/SOURCE.md`. O zip oficial da Fontfabric exige e-mail e não foi baixado.
-- Escala: Regular de entrada 4–8 vw; Bold de impacto 8–12 vw; uma palavra monumental por seção de destaque, quase de borda a borda; corpo 17–19 px, até 68 caracteres por linha.
+- Escala (pacote de dezembro, página menos espaçosa): entrada 26–46 px; impacto 44–104 px; palavras com foto 22vw no celular e 10vw no desktop; corpo 17–19 px, até 68 caracteres por linha. Espaçamento de seção `--space-section` 72–104 px.
 
 ## Cores e tokens
 
@@ -93,6 +105,7 @@ Estrutura (servida pelo site, tudo em `public/` vai para o ar):
 - `public/img/photo/estela/` — fotos da Estela. Vazia até a aprovação dela.
 
 - **Regra de commit das fotos da Estela**: só podem ser commitadas (e portanto publicadas) depois da aprovação da própria Estela. Até lá, `public/img/photo/estela/*` fica no `.gitignore` (exceto `.gitkeep`); a regra sai do `.gitignore` foto a foto, quando cada uma for aprovada. Enquanto não houver foto aprovada, a seção 14 usa placeholder explícito.
+- **No máximo uma foto por seção** (pacote de dezembro: a Estela prefere o espaço com escrita), exceto onde o cliente pedir. Fotos de tamanho moderado.
 - Onde faltar foto, placeholder explícito e visível, nunca substituição em silêncio. Fotos extraídas dos PDFs de `brand-assets/identity/` não são acervo liberado.
 - **Manifesto `lib/photos.ts`**: cada foto tem `src`, dimensões, `alt`, `tone: "bw" | "color"`, `rights` (`"liberada"` ou `"aguardando-aprovacao"`), `approval` (quem aprovou e quando, ou pendente) e créditos quando houver. Nenhum arquivo é convertido para P&B: o P&B é aplicado por CSS (`filter: grayscale()`) em um único componente, a partir do `tone`. **Padrão provisório: `tone: "bw"` para todas as fotos, inclusive as da Estela.** A decisão final de cor é do cliente e só acontece depois do layout pronto; trocar deve exigir só editar o manifesto.
 - **Foto dentro da letra**: no máximo 3 palavras na página inteira. Nunca em títulos longos, listas ou botões. A foto precisa manter pelo menos 3:1 sobre o branco. Fallback em `type-strong` sólido (`@supports`, `forced-colors`).
@@ -105,7 +118,7 @@ A página tem **dois pins autorizados**, ambos só no desktop: **seção 7** (Du
 
 ## Movimento reduzido (regra aprovada em 2026-11-09)
 
-O smooth scroll (Lenis) e a trilha do cursor ficam **sempre ligados**, como na referência Davies, inclusive com `prefers-reduced-motion: reduce`. A preferência desliga **apenas** pin, paralaxe e animações atreladas à rolagem (revelações ao entrar na tela, texto que se acende com o scroll, cartões empilhados). Preloader, passagem do preloader para o hero, faixas infinitas e o anel do cursor seguem ativos. Trilha e anel continuam desligados em touch.
+O smooth scroll (Lenis) e a trilha do cursor ficam **sempre ligados**, como na referência Davies, inclusive com `prefers-reduced-motion: reduce`. A preferência desliga **apenas** pin, paralaxe e animações atreladas à rolagem (revelações ao entrar na tela, texto que se acende com o scroll, cartões empilhados). Preloader, passagem do preloader para o hero, faixas infinitas e o anel do cursor (sobre fotos) seguem ativos. Trilha e anel continuam desligados em touch.
 - **Depoimentos (seção 11)**: só tipográficos até chegarem fotos reais das alunas. Nenhuma foto de banco perto deles.
 - Fotos encostam no eixo e podem atravessar faixas no desktop; no celular ficam contidas.
 
@@ -120,12 +133,11 @@ Servidos de `public/img/brand/`; originais em `brand-assets/logo/`. Atenção: `
 
 ## Refino (camada de acabamento, referências Davies e Uniiq em `_ref/`, fora do git)
 
-- Foto atravessando a palavra (técnica do hero da version-2 do Davies): texto cheio atrás do retrato e o mesmo texto vazado por cima. Usada na seção 14 (Estela entre as letras de ESTELA ALBANI).
 - Microtipografia de moldura: rótulos em Inter 11–12 px, caixa alta, espaçamento largo, nos cantos das seções, sempre com informação real do PDF.
 - Faixas infinitas de texto entre seções, com a estrela do logo como separador.
 - Texto que se acende na rolagem em um parágrafo-manifesto (seção 2).
-- Revelação de fotos por máscara com paralaxe leve; galerias assimétricas com legendas nas seções 3 e 10 (cantos secos).
-- Cursor com anel que cresce sobre fotos e vídeo ("ASSISTIR" no vídeo), só em ponteiro fino.
+- Revelação de fotos por máscara com paralaxe leve (cantos secos). As galerias das seções 3 e 10 viraram uma foto só (dezembro).
+- Cursor com anel que cresce sobre fotos, só em ponteiro fino. Sobre vídeos o cursor fica normal (o anel cobria a barra de controle).
 - Espaçamento: escala baseada no `.flat-spacing` do Davies (120 px em 1440, 80 px, 60 px) — token `--space-section`.
 
 ## Comportamentos aprovados
@@ -142,12 +154,13 @@ Centralizadas em `lib/site-config.ts`, com placeholders explícitos. O build emi
 
 - link de checkout (seção 15)
 - número do WhatsApp (seção 18 e botão flutuante)
-- vídeos de depoimento (seção 11): 3 de 5 entregues; faltam Ilca Angela e Carolina Vilela (o vídeo de vendas da seção 1 foi entregue em 2026-11-25)
+- vídeo de vendas (seção 1): arquivo próprio e capa (`videos.sales`); o YouTube saiu em dezembro e o player mostra placeholder até o arquivo chegar
+- vídeos de depoimento (seção 11): 3 de 4 entregues; falta Ilca Ângela (os arquivos finais dos 4 podem ser trocados em `videos.testimonials`)
 - dados legais do rodapé (CNPJ, termos, privacidade)
 
 Provisório aceito: **header branco também no tema escuro**, até chegar o SVG claro do logo GC; quando chegar, o header passa a seguir o tema.
 
-Também a receber: foto para PORTAS (seção 9), aprovação das fotos da Estela, logos em SVG (inclusive a versão clara do GC), capa do e-book "Passo a Passo" (seção 13), fotos de bastidores (seção 10) e fotos de Kécia Prado e Lira. Onde faltar material, sinalizar na página em desenvolvimento e no relatório da etapa.
+Também a receber: foto para PORTAS (seção 9; hoje `ft1`), aprovação das fotos da Estela, logos em SVG (inclusive a versão clara do GC), capa do e-book "Passo a Passo" (seção 13), fotos de bastidores (seção 10) e fotos de Kécia Prado e Lira. Onde faltar material, sinalizar na página em desenvolvimento e no relatório da etapa.
 
 ## Estrutura de pastas
 

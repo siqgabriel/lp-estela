@@ -1,24 +1,25 @@
 import { s3 } from "@/lib/content";
 import { photos } from "@/lib/photos";
-import { Gallery } from "@/components/system/refine";
-import { GUTTER, IMPACT, LEAD, Prose } from "@/components/system/type";
+import { RevealPhoto } from "@/components/system/refine";
+import { GUTTER, Prose, Title } from "@/components/system/type";
 
 /**
- * Seção 3 — página cheia ink. Galeria assimétrica com legendas (referência Uniiq, cantos
- * secos) à esquerda; à direita, o título com "PRA CABER." preso numa caixa branca do tamanho
- * exato da palavra e o texto alinhado ao eixo.
+ * Seção 3 — página cheia ink. Uma foto só, de tamanho moderado, à esquerda (pacote de
+ * dezembro: menos fotos, menores); o título em pergunta e o texto à direita.
  */
 export function CostOfFitting() {
   return (
     <section data-section="3" className="bg-ink-band text-paper">
-      <div className={`${GUTTER} pad-section grid gap-14 lg:grid-cols-12 lg:gap-[3vw]`}>
-        <Gallery photos={[photos.ft6, photos.ft11, photos.ft1]} positions={["50% 22%", "50% 30%", "50% 35%"]} tone="dark" className="lg:col-span-6" />
-        <div className="lg:col-span-5 lg:col-start-8 lg:pt-[6vw]">
-          <h2>
-            <span className={`${LEAD} text-lilac`}>{s3.lead}</span>
-            <span className={`${IMPACT} mt-3 inline-block bg-paper px-[0.12em] pt-[0.06em] text-paper-ink`}>{s3.impact}</span>
-          </h2>
-          <Prose paragraphs={s3.paragraphs} className="mt-10 max-w-[52ch]" />
+      <div className={`${GUTTER} grid gap-10 pad-section lg:grid-cols-12 lg:gap-[3vw]`}>
+        <RevealPhoto
+          photo={photos.ft6}
+          sizes="(min-width: 1024px) 26vw, 70vw"
+          objectPosition="50% 22%"
+          className="aspect-[4/5] w-[70%] max-w-[340px] lg:col-span-4 lg:w-full lg:max-w-none lg:self-start"
+        />
+        <div className="lg:col-span-7 lg:col-start-6">
+          <Title lead={s3.lead} impact={s3.impact} leadClass="text-lilac" />
+          <Prose paragraphs={s3.paragraphs} className="mt-8 max-w-[56ch]" />
         </div>
       </div>
     </section>

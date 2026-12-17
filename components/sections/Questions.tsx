@@ -1,14 +1,14 @@
 import { s18 } from "@/lib/content";
 import { whatsappLink } from "@/lib/site-config";
-import { GUTTER, IMPACT, Prose } from "@/components/system/type";
+import { GUTTER, Prose, Title } from "@/components/system/type";
 
-/** Seção 18 — faixa curta, sem eixo. O PDF aponta para o botão flutuante de WhatsApp ("aqui do lado"). */
+/** Seção 18 — vem depois do FAQ (pacote de dezembro). Faixa curta, sem eixo. O PDF aponta para o botão flutuante de WhatsApp ("aqui do lado"). */
 export function Questions() {
   const wa = whatsappLink();
   return (
     <section id="duvidas" data-section="18" className="border-t border-rule bg-field text-strong">
       <div className={`${GUTTER} grid gap-8 pad-section lg:grid-cols-12 lg:items-center lg:gap-[3vw]`}>
-        <h2 className={`${IMPACT} lg:col-span-6`}>{s18.impact}</h2>
+        <Title impact={s18.impact} className="lg:col-span-6" />
         <div className="lg:col-span-5 lg:col-start-8">
           <Prose paragraphs={s18.paragraphs} />
           {wa ? (

@@ -1,5 +1,6 @@
 import { comparison, comparisonRows } from "@/lib/content";
 import { ComparisonMotion } from "./ComparisonMotion";
+import { IMPACT, LEAD } from "@/components/system/type";
 
 /**
  * Seção 7 — Duas formas. Tabela real (pares lidos juntos por leitores de tela).
@@ -18,8 +19,15 @@ export function ComparisonTable() {
       <div aria-hidden="true" className="comparison-block absolute inset-y-0 right-0 -z-10 hidden bg-block lg:block" />
 
       <div className="comparison-pin lg:pt-[3vw] lg:pb-[3.5vw]">
-        <h2 className="split-x-lg px-5 pt-16 pb-8 font-display text-[15vw] leading-[0.9] font-bold uppercase [--split-a:var(--type-strong)] [--split-b:var(--type-on-block)] sm:px-8 lg:px-0 lg:pt-0 lg:pb-[2vw] lg:text-center lg:text-[6vw]">
-          {comparison.title}
+        {/* Padrão único de título (entrada Regular violeta + impacto Bold); no desktop as duas
+            linhas cruzam o eixo e trocam de cor nele. */}
+        <h2 className="px-5 pt-16 pb-8 text-left sm:px-8 lg:px-0 lg:pt-0 lg:pb-[2vw] lg:text-center">
+          <span className={`${LEAD} split-x-lg text-accent [--split-a:var(--type-accent)] [--split-b:var(--type-accent-on-block)]`}>
+            {comparison.lead}
+          </span>{" "}
+          <span className={`${IMPACT} split-x-lg mt-[0.14em] [--split-a:var(--type-strong)] [--split-b:var(--type-on-block)]`}>
+            {comparison.impact}
+          </span>
         </h2>
 
         {/* Celular: dois blocos consecutivos, numerados 1.–5. para manter os pares. */}

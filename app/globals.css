@@ -50,8 +50,8 @@
   --header-h: 72px;
   /* Escala de espaçamento (base: .flat-spacing do Davies — 120 px em 1440, 80, 60).
      No celular o mínimo é 96 px para o CTA fixo nunca cobrir o fim de uma seção. */
-  --space-section: clamp(96px, 8.4vw, 140px);
-  --space-block: clamp(40px, 4.2vw, 72px);
+  --space-section: clamp(72px, 6vw, 104px);
+  --space-block: clamp(32px, 3.2vw, 56px);
   --space-gap: clamp(24px, 2.2vw, 40px);
   color-scheme: light;
 }
@@ -375,26 +375,6 @@ body {
   opacity: 1;
   backdrop-filter: blur(2px);
 }
-.cursor-ring[data-mode="video"] {
-  width: 116px;
-  height: 116px;
-  opacity: 1;
-  background-color: rgba(31, 21, 57, 0.4);
-  backdrop-filter: blur(4px);
-}
-.cursor-ring-label {
-  font-family: var(--font-ui), "Inter", system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: #fff;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.cursor-ring[data-mode="video"] .cursor-ring-label {
-  opacity: 1;
-}
-
 /* Seção 8: cartões empilhados (o JS liga .is-stacked só no desktop com efeitos de rolagem). */
 .stack.is-stacked {
   position: relative;

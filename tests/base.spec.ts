@@ -191,7 +191,7 @@ test("SEO: canonical, Open Graph, JSON-LD e skip link", async ({ page }) => {
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) || "{}");
   expect(ld["@type"]).toBe("Course");
-  expect(ld.offers.price).toBe("442");
+  expect(ld.offers.price).toBe("197");
   await waitPreloaderGone(page);
   await page.keyboard.press("Tab");
   await expect(page.locator('a[href="#conteudo"]')).toBeFocused();
@@ -234,16 +234,24 @@ test("pendências visíveis, nunca valores falsos", async ({ page }) => {
   await expect(page.locator('a[href*="wa.me/55X"]')).toHaveCount(0);
   await expect(page.locator('[data-pending="checkout"]')).toBeVisible();
   await expect(page.locator('[data-pending="whatsapp"]')).toHaveCount(1);
-  await expect(page.locator('[data-pending="video-vendas"]')).toHaveCount(0);
-  await expect(page.locator('[data-pending="video-depoimento"]')).toHaveCount(2);
+  await expect(page.locator('[data-pending="video-vendas"]')).toHaveCount(1);
+  await expect(page.locator('[data-pending="video-depoimento"]')).toHaveCount(1);
 });
 
-test("vídeos: embed de vendas e depoimentos que pausam uns aos outros", async ({ page, request }) => {
+test("vídeos: arquivos próprios, 4 depoimentos na ordem e um tocando por vez", async ({ page, request }) => {
   await page.goto("/");
   await waitPreloaderGone(page);
-  const sales = page.locator("#hero iframe");
-  await expect(sales).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/c3-SoHH4loM/);
-  await expect(sales).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  // Vendas: player de arquivo próprio (sem YouTube, sem faixa de legendas), pendente até chegar o arquivo.
+  await expect(page.locator("#hero iframe")).toHaveCount(0);
+  await expect(page.locator("#hero track, [data-section=\"11\"] track")).toHaveCount(0);
+  // O anel do cursor não entra sobre vídeos.
+  await expect(page.locator('[data-cursor="video"]')).toHaveCount(0);
+  await expect(page.locator('[data-section="11"] li p')).toHaveText([
+    "Julia Marques",
+    "Samuel Giacomelli",
+    "Danilo Anastácio",
+    "Ilca Ângela",
+  ]);
 
   const videos = page.locator('[data-section="11"] video');
   await expect(videos).toHaveCount(3);

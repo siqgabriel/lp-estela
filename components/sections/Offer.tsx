@@ -1,10 +1,10 @@
 import { s15 } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
-import { Cta, GUTTER, IMPACT, LEAD, MONUMENTAL } from "@/components/system/type";
+import { Cta, GUTTER, LEAD, Title } from "@/components/system/type";
 import { FrameLabel } from "@/components/system/refine";
 
 /**
- * Seção 15 — eixo vertical (58%). Campo: nome do produto e o preço monumental, inteiro do
+ * Seção 15 — eixo vertical (58%). Campo: nome do produto e o preço em destaque, inteiro do
  * lado do campo (o eixo nunca corta dígitos). Bloco: parcelamento, o que está incluso e o CTA.
  * Sem caixa de oferta. Celular: página cheia branca, CTA em ink.
  */
@@ -14,12 +14,10 @@ export function Offer() {
     <section id="oferta" data-section="15" className="relative isolate grid bg-field text-strong lg:grid-cols-[58%_1fr]">
       <FrameLabel className="top-7 right-5 left-5 text-accent sm:right-8 sm:left-8 lg:right-auto lg:left-[4vw]">12 MÓDULOS · 1 ANO DE ACESSO · 7 DIAS DE GARANTIA</FrameLabel>
       <div className={`${GUTTER} pt-[var(--space-section)] pb-10 lg:pb-[var(--space-section)]`}>
-        <h2>
-          <span className={`${LEAD} text-accent`}>{s15.lead}</span>
-          <span className={`${IMPACT} mt-1`}>{s15.product}</span>
-        </h2>
+        <Title lead={s15.lead} impact={s15.product} leadClass="text-accent" />
+        {/* Preço: valores em lib/site-config.ts (preço do primeiro mês). */}
         <p className="mt-8 flex flex-wrap items-baseline gap-x-5">
-          <span className={`${MONUMENTAL} text-[30vw]! lg:text-[14vw]!`}>{s15.price}</span>
+          <span className="block font-display text-[24vw] leading-[0.86] font-bold uppercase lg:text-[9vw]">{s15.price}</span>
           <span className={`${LEAD} text-accent`}>{s15.cashLabel}</span>
         </p>
       </div>

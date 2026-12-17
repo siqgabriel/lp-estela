@@ -1,7 +1,7 @@
 import { marketClarity } from "@/lib/content";
 import { photos } from "@/lib/photos";
 import { PhotoWord } from "@/components/system/PhotoWord";
-import { GUTTER, IMPACT, LEAD, MONUMENTAL, Prose } from "@/components/system/type";
+import { GUTTER, IMPACT, LEAD, PHOTO_WORD, Prose } from "@/components/system/type";
 import { MarketClarityMotion } from "./MarketClarityMotion";
 
 /**
@@ -15,13 +15,13 @@ export function MarketClarity() {
       <h2 className={`${GUTTER} flex flex-col gap-4 pt-[var(--space-section)] lg:flex-row-reverse lg:items-end lg:justify-between lg:gap-[3vw]`}>
         <span className="block text-right lg:pb-[1.6vw]">
           <span className={`${LEAD} text-paper-accent`}>{marketClarity.lead}</span>
-          <span className={`${IMPACT} mt-[0.12em]`}>{marketClarity.impact}</span>
+          <span className={`${IMPACT} mt-[0.14em]`}>{marketClarity.impact}</span>
         </span>
         <PhotoWord
           word={marketClarity.word}
           photo={photos.ft8}
           position="50% 50%"
-          className={`clareza-word ${MONUMENTAL} text-[30vw]! lg:text-[14vw]!`}
+          className={`clareza-word ${PHOTO_WORD}`}
         />
       </h2>
 

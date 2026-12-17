@@ -14,7 +14,7 @@ export function Deliverables() {
       <div className={`${GUTTER} pad-section`}>
         <Title lead={s13.lead} impact={s13.impact} leadClass="text-accent" />
 
-        <dl className="mt-12 lg:mt-[4vw]">
+        <dl className="mt-10 lg:mt-[3vw]">
           {deliverables.map((d) => {
             const monumental = d.label.startsWith("+150");
             return (
@@ -22,11 +22,11 @@ export function Deliverables() {
                 <dt className="lg:col-span-7">
                   {monumental ? (
                     <>
-                      <span className="inline font-display text-[clamp(56px,7vw,110px)] leading-none font-bold">+150</span>{" "}
+                      <span className="inline font-display text-[clamp(44px,4.6vw,72px)] leading-none font-bold">+150</span>{" "}
                       <span className={`${LEAD} inline text-accent`}>{d.label.replace("+150 ", "")}</span>
                     </>
                   ) : (
-                    <span className="font-display text-[clamp(36px,4vw,60px)] leading-none font-bold uppercase">{d.label}</span>
+                    <span className="font-display text-[clamp(32px,3.2vw,48px)] leading-none font-bold uppercase">{d.label}</span>
                   )}
                 </dt>
                 <dd className="font-sans text-[17px] leading-relaxed lg:col-span-5 lg:text-[18px]">{d.desc}</dd>
@@ -35,7 +35,7 @@ export function Deliverables() {
           })}
         </dl>
 
-        <p className="mt-14 font-sans text-xl font-bold lg:mt-[5vw] lg:text-[22px]">{s13.bonusIntro}</p>
+        <p className="mt-12 font-sans text-xl font-bold lg:mt-[3.5vw] lg:text-[22px]">{s13.bonusIntro}</p>
         {bonuses.map((b) => {
           const [label, title] = b.title.split(" — ");
           return (

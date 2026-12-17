@@ -1,16 +1,17 @@
 /**
- * Escala tipográfica do Eixo de Corte (teto em 1440 px):
- * - entrada (Bebas Regular): 32–48 px
- * - impacto (Bebas Bold): 64–110 px
- * - monumental (Bebas Bold): até ~200 px (≈14vw), no máximo uma a cada 2–3 seções
- * - texto corrido: Barlow 400/500, 17–19 px, cor forte, última frase em Bold
+ * Escala tipográfica (pacote de dezembro). TODOS os títulos de seção usam o mesmo par, no
+ * tamanho de referência da Estela (o título da seção 8): linha de entrada em Bebas Regular
+ * violeta + linha de impacto em Bebas Bold. Exceções maiores: VISIBILIDADE (hero) e as três
+ * palavras com foto (CLAREZA, PORTAS, SEU), reduzidas.
+ * - entrada 26–46 px · impacto 44–104 px · palavra com foto até ~144 px (10vw)
+ * - texto corrido: Barlow 400/500, 17–18 px, cor forte, última frase em Bold
+ * Entrelinha: a linha de impacto tem folga para os acentos (É, Ú) não tocarem a de entrada.
  */
 
-export const LEAD = "block font-display font-normal uppercase leading-[0.95] text-[clamp(26px,3vw,46px)]";
-export const IMPACT = "block font-display font-bold uppercase leading-[0.92] text-[clamp(44px,6.6vw,104px)]";
-/** Linha de entrada que forma título único com uma palavra monumental (seções 6, 9, 14, 17). */
-export const LEAD_PAIR = "block font-display font-normal uppercase leading-[0.95] text-[clamp(34px,9.6vw,48px)] lg:text-[clamp(44px,5.2vw,86px)]";
-export const MONUMENTAL = "block font-display font-bold uppercase leading-[0.86] text-[clamp(76px,14vw,206px)]";
+export const LEAD = "block font-display font-normal uppercase leading-[1.05] text-[clamp(26px,3vw,46px)]";
+export const IMPACT = "block font-display font-bold uppercase leading-[1] text-[clamp(44px,6.6vw,104px)]";
+/** Palavra com foto (CLAREZA, PORTAS, SEU) — a única escala acima do impacto, além do hero. */
+export const PHOTO_WORD = "block font-display font-bold uppercase leading-[0.86] text-[22vw] lg:text-[10vw]";
 export const NUMERAL = "font-display font-bold leading-[0.85] text-[clamp(44px,4.6vw,72px)]";
 
 type Tag = "h2" | "h3" | "p";
@@ -34,10 +35,12 @@ export function Title({
   leadFirst?: boolean;
 }) {
   const l = lead ? <span className={`${LEAD} ${leadClass}`}>{lead}</span> : null;
-  const i = <span className={`${IMPACT} ${impactClass}`}>{impact}</span>;
+  // mt: folga entre as linhas (regra única para todos os títulos de duas linhas).
+  const i = <span className={`${IMPACT} ${lead && leadFirst ? "mt-[0.14em]" : ""} ${impactClass}`}>{impact}</span>;
   return (
     <As className={className}>
       {leadFirst ? l : i}
+      {lead ? " " : null}
       {leadFirst ? i : l}
     </As>
   );

@@ -1,7 +1,10 @@
 /**
- * Fonte única da copy: content/PAGINA DE VENDAS_PERPETUO GESTAO_21-08-26.pdf
- * Não parafrasear, não inventar, não alterar preço/condições/depoimentos.
+ * Fonte da copy: content/PAGINA DE VENDAS_PERPETUO GESTAO_21-08-26.pdf, mais o pacote de
+ * copy de dezembro aprovado pela Estela (2026-12-17), que prevalece nos pontos que altera
+ * (ver CLAUDE.md). Não parafrasear, não inventar, não alterar preço/condições/depoimentos.
+ * Preços ficam em lib/site-config.ts (preço do primeiro mês, vai mudar).
  */
+import { siteConfig } from "./site-config";
 
 export const moduleGroups = [
   {
@@ -130,36 +133,34 @@ export const testimonials = [
   },
 ] as const;
 
-export const testimonialVideoNames = [
-  "Julia Marques",
-  "Samuel Giacomelli",
-  /** Fora do PDF: exceção aprovada em 2026-11-25 (ver CLAUDE.md). */
-  "Danilo Anastácio",
-  "Ilca Angela",
-  "Carolina Vilela",
-] as const;
+/** Exatamente 4 vídeos, nesta ordem (pacote de dezembro). Danilo Anastácio: exceção de 2026-11-25. */
+export const testimonialVideoNames = ["Julia Marques", "Samuel Giacomelli", "Danilo Anastácio", "Ilca Ângela"] as const;
 
 export const audienceQualifiers = [
+  "desejam conhecer caminhos coerentes para o audiovisual;",
+  "estão retornando ao mercado depois de um período de afastamento;",
+  "querem orientações seguras para investir no eixo Rio-São Paulo;",
   "sentem que o preparo não está virando visibilidade na proporção que gostariam;",
   "estão cansados de moldar o próprio trabalho pra caber em rótulos que não escolheram;",
+  "querem escolher e produzir os seus projetos de teatro e audiovisual;",
   "querem tomar decisões de carreira com critério, não no escuro;",
   "precisam organizar materiais, posicionamento e comunicação com o mercado;",
-  "querem entender de verdade como diretores de elenco e agências decidem;",
-  "enxergam teatro musical e projetos culturais como frentes reais, não só um plano B;",
-  "entendem que viver da profissão também é saber comandar a própria carreira.",
+  "querem entender a comunicação necessária entre Plataformas de Elenco e Redes Sociais;",
+  "querem saber como Diretores de Elenco e Agências escolhem atores;",
+  "entendem que viver da profissão também é saber planejar e comandar a própria carreira.",
 ] as const;
 
 export const deliverables = [
   { label: "12 módulos", desc: "o percurso completo do método." },
   { label: "+150 aulas gravadas", desc: "com material de apoio em PDF." },
   { label: "1 ano de acesso", desc: "pra assistir, rever, aplicar e voltar quando precisar." },
-  { label: "Suporte via chat da plataforma", desc: "pra tirar dúvidas ao longo da jornada." },
+  { label: "Suporte via chat da plataforma", desc: "pra tirar dúvidas ao longo da jornada direto com a Estela." },
 ] as const;
 
 export const bonuses = [
   {
     title: "Bônus — E-book Passo a Passo para a Carreira de Ator",
-    desc: "Um material de apoio pra consultar sempre que precisar, transformando o que você aprendeu nos módulos em próximos passos mais claros pra sua carreira.",
+    desc: "Um material complementar pra consultar quando quiser e que transforma o que você aprendeu nos Módulos em passos mais firmes na sua carreira.",
   },
 ] as const;
 
@@ -170,10 +171,10 @@ export const faqItems = [
     q: "Quantos módulos e aulas existem?",
     a: "12 módulos, com mais de 150 aulas gravadas e material de apoio em PDF.",
   },
-  { q: "Existe suporte?", a: "Sim — chat de apoio direto na plataforma." },
+  { q: "Existe suporte?", a: "Sim – chat de apoio direto na plataforma com a Estela." },
   {
     q: "Preciso ter experiência em atuação?",
-    a: "Sim. O curso é voltado a estudantes e profissionais de artes dramáticas com experiência em teatro e/ou audiovisual, maiores de 18 anos.",
+    a: "Não. Embora algumas questões sejam melhor compreendidas por quem já teve experiências em teatro ou audiovisual, muitos dos conhecimentos apresentados no curso serão importantes justamente antes de você ingressar no mercado de trabalho. Ter essa preparação desde o início pode ajudar a construir uma trajetória profissional mais consciente e organizada.",
   },
   {
     q: "O curso garante testes, convites ou trabalhos?",
@@ -190,11 +191,6 @@ export const faqItems = [
   },
 ] as const;
 
-export const pricing = {
-  cash: "R$ 442 à vista",
-  installments: "ou R$ 497 em 12x",
-} as const;
-
 /* ------------------------------------------------------------------ */
 /* Seções reformuladas (etapa 4). Texto literal do PDF; a divisão em   */
 /* linhas é tratamento visual e não altera palavras nem pontuação.     */
@@ -208,7 +204,8 @@ export const hero = {
   impact: "NO MERCADO.",
   subheadline: "O caminho para o seu trabalho chegar até quem importa, sem depender de sorte.",
   videoIntro: "Nesta aula você vai descobrir 3 coisas que fazem um ator ser lembrado.",
-  cta: "QUERO GANHAR VISIBILIDADE",
+  /** Pacote de dezembro: o botão sob o vídeo leva o texto do CTA da oferta. */
+  cta: "QUERO ENTRAR NO GESTÃO DE CARREIRA",
 } as const;
 
 /** Seção 4. Título: "O MERCADO PRECISA CONSEGUIR LER VOCÊ COM CLAREZA." */
@@ -224,7 +221,8 @@ export const marketClarity = {
 
 /** Seção 7. */
 export const comparison = {
-  title: "DUAS FORMAS DE TRATAR A CARREIRA.",
+  lead: "DUAS FORMAS DE",
+  impact: "TRATAR A CARREIRA.",
   reactingHeader: "REAGINDO ÀS OPORTUNIDADES",
   decidingHeader: "DECIDINDO A PRÓPRIA CARREIRA",
   closing: [
@@ -239,8 +237,7 @@ export const comparison = {
  * #oferta e usam o texto do CTA da oferta, para a mesma ação ter o mesmo nome.
  */
 export const ctas = {
-  s1: "QUERO GANHAR VISIBILIDADE",
-  s8: "QUERO CONHECER O MÉTODO",
+  s1: "QUERO ENTRAR NO GESTÃO DE CARREIRA",
   s15: "QUERO ENTRAR NO GESTÃO DE CARREIRA",
   s17: "QUERO COMEÇAR AGORA",
 } as const;
@@ -252,17 +249,27 @@ export const s2 = {
   impact: "MAS O MERCADO SABE QUEM VOCÊ É?",
   paragraphs: [
     "A maioria da classe foi preparada pra entrar em cena. Pouquíssimos foram preparados pra tudo que acontece fora dela.",
-    "Como se apresentar. Como ser lembrado. Como fazer um diretor de elenco entender, em poucos segundos de material, o que você levou anos pra construir.",
-    "Antes de tudo, é preciso reconhecer o próprio valor. Cada ator carrega uma combinação única de perfil, singularidade e linguagem — um espaço legítimo que só ele pode ocupar no mercado. Essa singularidade é o primeiro ativo de uma carreira.",
-    "Com essa clareza, vem a parte que sustenta tudo: planejamento, posicionamento, autonomia. Uma autonomia que nasce quando você constrói o próprio mercado — desenvolvendo projetos, reconhecendo seu público, ampliando oportunidades, ficando visível numa continuidade que cresce e que não depende de um único momento.",
+    "Como se apresentar. Como ser lembrado. Como fazer um diretor de elenco entender, em poucos minutos de material, o que você levou anos pra construir.",
+    "Atores precisam, antes de tudo, reconhecer o valor que têm. Cada artista carrega uma combinação única de perfil, singularidade, linguagem própria e um espaço legítimo a ocupar no mercado. Essa singularidade é o ativo mais importante.",
+    "Com essa clareza, é preciso aprender a sustentar a carreira com planejamento, posicionamento e autonomia. Essa autonomia nasce quando se constrói um mercado pessoal: desenvolvendo projetos, reconhecendo o seu público, ampliando oportunidades e se tornando visível numa continuidade crescente. O seu público é o segundo ativo mais importante.",
     "Essa parte da profissão também se aprende. Só nunca esteve no caminho que você já percorreu.",
     "O Gestão de Carreira foi criado exatamente pra preencher essa lacuna.",
   ],
 } as const;
 
+/** Nova seção depois da 2 (pacote de dezembro). */
+export const s2b = {
+  lead: "TALVEZ VOCÊ SE",
+  impact: "RECONHEÇA AQUI.",
+  paragraphs: [
+    "Você se preparou. Investiu em conhecimento. Investiu em técnica. Tem projetos. Quer fazer ou já faz audiovisual. E mesmo assim, a carreira não se movimenta como você esperava.",
+    "O mercado não lê somente seu potencial. Ele precisa de posicionamento e coerência. Se você está confuso sobre o que entrega, o mercado vai estar confuso sobre o que você oferece. E ninguém ensinou você a resolver isso.",
+  ],
+} as const;
+
 export const s3 = {
-  lead: "O CUSTO DE SE MOLDAR",
-  impact: "PRA CABER.",
+  lead: "QUAL O CUSTO DE SE MOLDAR",
+  impact: "PRA CABER?",
   paragraphs: [
     "Tem gente com anos de teatro e audiovisual nas costas que, mesmo assim, sente que não faz parte do meio de verdade.",
     "Na tentativa de agradar quem contrata, vai moldando o próprio trabalho. Aceita rótulos que não escolheu. Tenta virar “o tipo” que alguém está procurando naquele momento.",
@@ -271,22 +278,41 @@ export const s3 = {
   ],
 } as const;
 
+/** Seção 5 (pacote de dezembro): substitui "Viver de atuação também é viver de incerteza". */
 export const s5 = {
-  lead: "VIVER DE ATUAÇÃO TAMBÉM É",
-  impact: "VIVER DE INCERTEZA.",
+  lead: "O QUE NENHUMA",
+  impact: "ESCOLA DE TEATRO ENSINA.",
   paragraphs: [
-    "Viver de interpretação, no Brasil, costuma ser viver de intervalo: um contrato aqui, um silêncio ali, a incerteza de quando vem o próximo.",
-    "Isso pesa. E pesa mais ainda quando a carreira inteira depende de alguém, em algum lugar, lembrar do seu nome na hora certa.",
-    "Não existe fórmula que resolva isso da noite pro dia — desconfie de quem promete.",
-    "A instabilidade faz parte da carreira de um ator. Mas isso não significa ficar à espera: quanto mais presente, visível e lembrado você se mantém no mercado, maiores são as possibilidades de ampliar e diversificar o trabalho que chega até você.",
+    "Estela Albani passou 18 anos do outro lado da mesa. Como Diretora de Elenco e Cultural no Rio de Janeiro, viu inúmeros atores perderem oportunidades porque seu material não comunicava o suficiente e eles não sabiam falar do seu diferencial.",
+    "Entre materiais genéricos e perfis sem identidade, atores mandavam e-mails e mensagens para Diretores de Elenco sem nunca dar em nada.",
   ],
-  pull: "E isso, sim, dá pra construir.",
-  closing: "O método foca no que está sob seu controle: mais frentes de trabalho, pra depender menos de uma única fonte.",
+  closing: "Este Curso de Gestão de Carreira nasceu pra isso: pra traduzir o artista pro mercado e o mercado pro artista.",
+  items: [
+    { name: "Sua assinatura artística", desc: "Aquilo que só você entrega e que nenhum outro ator repete." },
+    {
+      name: "Como o mercado funciona",
+      desc: "Entenda como Diretores de Elenco pensam, o que observam e como as decisões de elenco acontecem.",
+    },
+    { name: "Seu material de trabalho", desc: "Cada ponto de contato com o mercado precisa ter a mesma identidade." },
+    {
+      name: "Seu posicionamento profissional",
+      desc: "Saiba escolher projetos, se comunicar com segurança, compreender seu valor e negociá-lo com profissionalismo.",
+    },
+    {
+      name: "Projetos alinhados",
+      desc: "Desenvolva projetos que expressem sua identidade e construam uma relação consistente com o público.",
+    },
+    {
+      name: "Sua independência",
+      desc: "Construa uma carreira que não dependa apenas de convites ou validações externas. Com clareza e intenção.",
+    },
+  ],
 } as const;
 
+/** "COMANDAR A CARREIRA OU SÓ REAGIR A ELA." em dois pesos, como os demais títulos. */
 export const s6 = {
-  word: "COMANDAR",
-  lead: "A CARREIRA OU SÓ REAGIR A ELA.",
+  lead: "COMANDAR A CARREIRA",
+  impact: "OU SÓ REAGIR A ELA.",
   paragraphs: [
     "Existe uma diferença entre esperar ser escolhido e decidir, você mesmo, o próximo passo.",
     "Quando um ator assume a posição de quem conduz — e não só de quem reage — ele para de depender inteiramente da validação de quem está do outro lado da mesa. E começa a criar um percurso para o próprio mercado.",
@@ -300,8 +326,7 @@ export const s8 = {
   lead: "O CAMINHO DE QUEM DEIXA DE ESPERAR",
   impact: "E COMEÇA A CONDUZIR.",
   intro: "O Gestão de Carreira reúne 12 módulos — não como uma lista de aulas soltas, mas como um percurso.",
-  /** Texto fora do PDF, aprovado pela Estela em 2026-11-23 (exceção registrada no CLAUDE.md). */
-  contentLead: "CONHEÇA O",
+  /** Título sobre a lista de módulos (pacote de dezembro: só "CONTEÚDO"). */
   contentImpact: "CONTEÚDO",
 } as const;
 
@@ -338,8 +363,11 @@ export const s11 = { lead: "QUEM JÁ PASSOU", impact: "POR AQUI." } as const;
 
 export const s12 = {
   impact: "PRA QUEM É.",
-  intro: "Para atores e atrizes, maiores de 18 anos, estudantes ou profissionais de artes dramáticas com experiência em teatro e/ou audiovisual, que:",
+  intro: "Para atores e atrizes, maiores de 18 anos, estudantes e profissionais de artes dramáticas.",
   closing: "Se isso te descreve, o Método Gestão foi construído pra você.",
+  disclaimerTitle: "AVISO DE RESPONSABILIDADE",
+  disclaimer:
+    "O acesso à plataforma é destinado exclusivamente a maiores de 18 anos. A CONTRATADA não se responsabiliza pelo acesso ou utilização dos conteúdos por menores de idade, uma vez que não possui meios de controle sobre a identidade ou a faixa etária dos usuários que realizam a aquisição.",
 } as const;
 
 export const s13 = {
@@ -350,23 +378,22 @@ export const s13 = {
 
 export const s14 = {
   lead: "QUEM É",
-  name: ["ESTELA", "ALBANI"],
+  impact: "ESTELA ALBANI",
   paragraphs: [
-    "Há 25 anos, Estela Albani transita entre três lugares diferentes da profissão: direção de elenco, produção cultural e mentoria de carreira artística.",
-    "Em 2002, criou o primeiro curso de orientação de imagem e carreira para atores no Rio de Janeiro — numa época em que ninguém tratava isso como parte da formação de um artista.",
-    "Em 2012, desenvolveu uma metodologia própria para ajudar atores a reconhecerem sua linha de atuação mais autêntica.",
-    "Ao longo desse caminho, teve acesso não só às dúvidas dos atores sobre autonomia e trajetória, mas também às resistências mais difíceis de nomear — muitas vezes enraizadas em como cada um foi ensinado a enxergar o próprio valor.",
+    "Estela Albani trabalhou 18 anos como Diretora de Elenco e Cultural no Rio de Janeiro. Viu de perto como as decisões são tomadas. Quem é lembrado e por quê. Quem é descartado e por quê. O que faz um Diretor de Elenco parar no material de um ator ou passar pro próximo em minutos.",
+    "Em 2002, criou o primeiro curso de Orientação de Imagem e Carreira para atores do Rio de Janeiro. Naquela época, ninguém falava sobre isso. Ator era preparado somente para atuar. Ela achou que isso não fazia sentido. E passou os últimos 25 anos construindo e comunicando formas pra resolver essa lacuna.",
+    "Hoje é mentora, consultora de imagem e carreira, e terapeuta integrativa. Trabalha com o que está na superfície — material, posicionamento, estratégia — e com o que está embaixo: as crenças, os medos, os padrões emocionais que travam uma carreira mesmo quando o talento está ali.",
+    "Não tem fórmula. Tem experiência dos dois lados da mesa. E um olhar que combina estratégia com sensibilidade, porque a carreira de um artista não se resolve só por um lado.",
   ],
-  closing: "É esse cruzamento entre técnica de mercado e compreensão humana que sustenta o Gestão de Carreira.",
 } as const;
 
 export const s15 = {
   lead: "GARANTA SEU ACESSO.",
   product: "GESTÃO DE CARREIRA",
-  price: "R$ 442",
+  price: siteConfig.pricing.cash,
   cashLabel: "à vista",
-  installments: "(ou R$ 497 em 12x)",
-  included: "Os 12 módulos, mais de 150 aulas, 1 ano de acesso, suporte e o bônus que você acabou de conhecer — tudo incluso.",
+  installments: `${siteConfig.pricing.installments} em ${siteConfig.pricing.installmentsCount}x`,
+  included: "1 ano de acesso, 12 módulos, mais de 150 aulas, material de apoio, suporte com a Estela e o Bônus que você acabou de conhecer – tudo incluso.",
   cta: "QUERO ENTRAR NO GESTÃO DE CARREIRA",
 } as const;
 
@@ -374,8 +401,7 @@ export const s16 = {
   lead: "7 DIAS DE GARANTIA.",
   impact: "100% DE REEMBOLSO.",
   paragraphs: [
-    "Faz sentido restar uma dúvida antes de decidir — principalmente quando a decisão é sobre a própria carreira.",
-    "Por isso, você tem 7 dias de garantia incondicional. Se, nesse prazo, sentir que não é pra você, é só avisar. Devolvemos 100% do valor, sem perguntas.",
+    "Se apesar de tudo, você ainda tiver dúvida, saiba que você tem 7 dias de garantia incondicional. Se, nesse prazo, você sentir que não é pra você, é só avisar. Devolvemos 100% do valor, sem perguntas.",
   ],
   closing: "O risco é nosso.",
 } as const;
@@ -383,15 +409,11 @@ export const s16 = {
 export const s17 = {
   lead: "O PRÓXIMO PASSO É",
   word: "SEU.",
-  paragraphs: [
-    "Dá pra continuar esperando convites.",
-    "Ou dá pra começar, agora, a construir o que faz esses convites te encontrarem.",
-  ],
   cta: "QUERO COMEÇAR AGORA",
 } as const;
 
 export const s18 = {
-  impact: "ALGUMA DÚVIDA?",
+  impact: "MAIS ALGUMA DÚVIDA?",
   paragraphs: ["Estamos prontos para responder qualquer pergunta.", "É só chamar a gente no botão do WhatsApp aqui do lado."],
 } as const;
 

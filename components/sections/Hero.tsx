@@ -2,7 +2,6 @@ import { hero } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import { SplitWord } from "@/components/system/SplitWord";
 import { HeroMotion } from "./HeroMotion";
-import { FrameLabel } from "@/components/system/refine";
 
 /**
  * Seção 1 — Hero. Campo branco com eixo de corte.
@@ -21,10 +20,6 @@ export function Hero() {
     >
       {/* Bloco do eixo vertical (desktop). */}
       <div aria-hidden="true" className="hero-block absolute inset-y-0 right-0 -z-10 hidden bg-block lg:block" />
-
-      <FrameLabel className="top-[calc(var(--header-h)+18px)] left-5 hidden text-strong sm:left-8 lg:left-[4vw] lg:block">
-        12 MÓDULOS · +150 AULAS GRAVADAS · 1 ANO DE ACESSO
-      </FrameLabel>
 
       <h1 className="font-display uppercase">
         <span className="block px-5 pt-8 text-right text-[7.4vw] leading-[0.95] font-normal text-accent sm:px-8 lg:w-[64%] lg:pt-[5.4vw] lg:pr-[2vw] lg:text-[4vw]">
@@ -73,33 +68,34 @@ export function Hero() {
   );
 }
 
-/** Vídeo de vendas: placeholder explícito enquanto o link não chega (lib/site-config.ts). */
+/**
+ * Vídeo de vendas: arquivo próprio (não YouTube) com capa, sem faixa de legendas.
+ * URL e capa em lib/site-config.ts; placeholder explícito enquanto o arquivo não chega.
+ * Sem data-cursor: sobre vídeos o cursor fica normal (o anel cobria a barra de controle).
+ */
 function SalesVideo() {
-  const src = siteConfig.videos.sales;
+  const { src, poster } = siteConfig.videos.sales;
   if (src) {
     return (
-      <div data-cursor="video" className="aspect-video w-full bg-black">
-        <iframe
-          src={src}
-          title="Vídeo de vendas — Gestão de Carreira"
-          className="h-full w-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-          allowFullScreen
-          loading="lazy" /* não segura o load, que o preloader espera */
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      </div>
+      <video
+        controls
+        playsInline
+        preload="none"
+        src={src}
+        poster={poster ?? undefined}
+        aria-label="Vídeo de vendas — Gestão de Carreira"
+        className="aspect-video w-full bg-black object-cover"
+      />
     );
   }
   return (
     <div
       role="img"
-      data-cursor="video"
       aria-label="Vídeo de vendas pendente"
       data-pending="video-vendas"
       className="flex aspect-video w-full items-center justify-center border border-dashed border-on-block-soft p-4 text-center font-ui text-xs text-on-block-soft"
     >
-      [Pendente: vídeo de vendas — lib/site-config.ts]
+      [Pendente: arquivo e capa do vídeo de vendas — lib/site-config.ts]
     </div>
   );
 }

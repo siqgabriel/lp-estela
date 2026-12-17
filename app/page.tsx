@@ -2,7 +2,8 @@ import { Hero } from "@/components/sections/Hero";
 import { PainIntro } from "@/components/sections/PainIntro";
 import { CostOfFitting } from "@/components/sections/CostOfFitting";
 import { MarketClarity } from "@/components/sections/MarketClarity";
-import { LivingUncertainty } from "@/components/sections/LivingUncertainty";
+import { SchoolGap } from "@/components/sections/SchoolGap";
+import { Recognize } from "@/components/sections/Recognize";
 import { CommandOrReact } from "@/components/sections/CommandOrReact";
 import { ComparisonTable } from "@/components/sections/ComparisonTable";
 import { Method } from "@/components/sections/Method";
@@ -22,7 +23,7 @@ import { Marquee } from "@/components/system/refine";
 import { marqueeModules, marqueeOffer } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
-/** Dados estruturados: só fatos do PDF (nome, descrição, autora, preço à vista, curso online). */
+/** Dados estruturados: nome, descrição, autora, preço à vista (lib/site-config.ts) e curso online. */
 const courseJsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
@@ -34,7 +35,7 @@ const courseJsonLd = {
   offers: {
     "@type": "Offer",
     category: "Paid",
-    price: "442",
+    price: siteConfig.pricing.value,
     priceCurrency: "BRL",
     url: siteConfig.url,
   },
@@ -50,9 +51,10 @@ export default function Home() {
       />
       <Hero />
       <PainIntro />
+      <Recognize />
       <CostOfFitting />
       <MarketClarity />
-      <LivingUncertainty />
+      <SchoolGap />
       <CommandOrReact />
       <ComparisonTable />
       <Marquee items={marqueeModules} className="bg-ink-band-deep py-5 text-[clamp(28px,3.2vw,52px)] text-paper" duration={55} />
@@ -67,8 +69,8 @@ export default function Home() {
       <Offer />
       <Guarantee />
       <FinalCTA />
-      <Questions />
       <FAQ />
+      <Questions />
       <SiteFooter />
     </>
   );

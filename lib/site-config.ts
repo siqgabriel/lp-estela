@@ -6,6 +6,8 @@
  */
 
 export type TestimonialVideoFiles = { src: string; poster: string };
+/** Vídeo próprio (não YouTube): arquivo e capa. Sem faixa de legendas. */
+export type VideoFile = { src: string | null; poster: string | null };
 
 export const siteConfig = {
   url: "https://lp-estela.vercel.app",
@@ -17,6 +19,17 @@ export const siteConfig = {
     "Transforme seu preparo artístico em visibilidade no mercado. O caminho para o seu trabalho chegar até quem importa, sem depender de sorte.",
   locale: "pt_BR",
 
+  /**
+   * Preço (seção 15, JSON-LD). Pacote de dezembro: preço do primeiro mês, vai mudar.
+   * `value` é o número do JSON-LD (à vista).
+   */
+  pricing: {
+    cash: "R$ 197",
+    value: "197",
+    installments: "R$ 224",
+    installmentsCount: 12,
+  },
+
   /** Link de compra (seção 15). */
   checkoutUrl: null as string | null,
 
@@ -24,15 +37,14 @@ export const siteConfig = {
   whatsappNumber: null as string | null,
 
   videos: {
-    /** Vídeo de vendas da seção 1. */
-    sales: "https://www.youtube-nocookie.com/embed/c3-SoHH4loM?rel=0&modestbranding=1&playsinline=1" as string | null,
-    /** Vídeos de depoimento da seção 11 (nomes do PDF, mais Danilo Anastácio; ver CLAUDE.md). */
+    /** Vídeo de vendas da seção 1: arquivo próprio (ex.: "/video/vendas.mp4") e capa (ex.: "/video/vendas.jpg"). */
+    sales: { src: null, poster: null } as VideoFile,
+    /** Vídeos de depoimento da seção 11 (exatamente 4, nesta ordem; pacote de dezembro). */
     testimonials: {
       "Julia Marques": { src: "/video/julia-marques.mp4", poster: "/video/julia-marques.jpg" } as TestimonialVideoFiles | null,
       "Samuel Giacomelli": { src: "/video/samuel-giacomelli.mp4", poster: "/video/samuel-giacomelli.jpg" } as TestimonialVideoFiles | null,
       "Danilo Anastácio": { src: "/video/danilo-anastacio.mp4", poster: "/video/danilo-anastacio.jpg" } as TestimonialVideoFiles | null,
-      "Ilca Angela": null as TestimonialVideoFiles | null,
-      "Carolina Vilela": null as TestimonialVideoFiles | null,
+      "Ilca Ângela": null as TestimonialVideoFiles | null,
     },
   },
 
@@ -54,7 +66,8 @@ export function pendingItems(): string[] {
   const items: string[] = [];
   if (!siteConfig.checkoutUrl) items.push("link de checkout (seção 15)");
   if (!siteConfig.whatsappNumber) items.push("número do WhatsApp (seção 18)");
-  if (!siteConfig.videos.sales) items.push("vídeo de vendas (seção 1)");
+  if (!siteConfig.videos.sales.src) items.push("vídeo de vendas: arquivo (seção 1)");
+  if (!siteConfig.videos.sales.poster) items.push("vídeo de vendas: capa (seção 1)");
   for (const [name, video] of Object.entries(siteConfig.videos.testimonials)) {
     if (!video) items.push(`vídeo de depoimento: ${name} (seção 11)`);
   }

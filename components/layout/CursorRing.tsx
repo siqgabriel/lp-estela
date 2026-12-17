@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Anel do cursor (referência: cursor do Uniiq, implementação própria).
- * Invisível no resto da página; cresce sobre fotos ([data-cursor="photo"]) e sobre
- * o vídeo ([data-cursor="video"], com o rótulo "ASSISTIR"). Só com ponteiro fino.
+ * Invisível no resto da página; cresce só sobre fotos ([data-cursor="photo"]). Sobre vídeos o
+ * cursor fica normal (pacote de dezembro: o anel cobria a barra de controle). Só com ponteiro fino.
  * Não esconde o cursor nativo.
  */
 export function CursorRing() {
@@ -26,7 +26,7 @@ export function CursorRing() {
     const target = { x: -200, y: -200 };
     const pos = { x: -200, y: -200 };
     let raf = 0;
-    let mode: "" | "photo" | "video" = "";
+    let mode: "" | "photo" = "";
 
     const loop = () => {
       pos.x += (target.x - pos.x) * 0.2;
@@ -62,8 +62,6 @@ export function CursorRing() {
 
   if (!enabled) return null;
   return (
-    <div ref={ringRef} aria-hidden="true" data-mode="" className="cursor-ring">
-      <span className="cursor-ring-label">ASSISTIR</span>
-    </div>
+    <div ref={ringRef} aria-hidden="true" data-mode="" className="cursor-ring" />
   );
 }
